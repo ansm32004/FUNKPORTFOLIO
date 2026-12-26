@@ -14,29 +14,15 @@ import {
   Folder
 } from "lucide-react";
 
-const CASE_STUDIES_METADATA = [
-  {
-    id: "employee-dash",
-    title: "💼 Employee Dash — Unified Growth",
-    category: "L&D Platform",
-    route: "/case-study/employee-dash",
-    desc: "Desktop employee growth platform bringing goals, tasks, learning, and coaching into one workspace."
-  },
-  {
-    id: "govt-election",
-    title: "🗳️ Govt Election Event Reporting",
-    category: "GIS Analytics",
-    route: "/case-study/govt-election",
-    desc: "Geospatial analytics dashboard verifying field report authenticity across administrative levels."
-  },
-  {
-    id: "vammy",
-    title: "🦇 Vammy — The Finance Buddy",
-    category: "Mobile & FinTech",
-    route: "/case-study/vammy",
-    desc: "Intuitive finance tracking app with mascot gauge giving visual feedback on spending."
-  }
-];
+import { CASE_STUDIES, visibilityMap } from "@/data/caseStudies";
+
+const CASE_STUDIES_METADATA = CASE_STUDIES.map((cs) => ({
+  id: cs.id,
+  title: cs.adminTitle,
+  category: cs.category,
+  route: cs.link,
+  desc: cs.adminDesc
+}));
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -50,11 +36,7 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
 
   // Visibility state
-  const [visibility, setVisibility] = useState({
-    "employee-dash": true,
-    "govt-election": true,
-    "vammy": true
-  });
+  const [visibility, setVisibility] = useState(visibilityMap(true));
   const [updatingId, setUpdatingId] = useState(null);
 
   const refreshStatus = async () => {
@@ -184,11 +166,7 @@ export default function AdminPage() {
 
   const setAllVisibility = async (makeVisible) => {
     setStatusMessage("");
-    const newMap = {
-      "employee-dash": makeVisible,
-      "govt-election": makeVisible,
-      "vammy": makeVisible
-    };
+    const newMap = visibilityMap(makeVisible);
 
     try {
       const res = await fetch("/api/case-studies/visibility", {

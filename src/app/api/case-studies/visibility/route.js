@@ -9,6 +9,7 @@ import {
   saveVisibility,
   setCaseStudyVisibility,
 } from "@/lib/visibility";
+import { CASE_STUDIES } from "@/data/caseStudies";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -79,9 +80,10 @@ export async function POST(request) {
     try {
       revalidatePath("/", "page");
       revalidatePath("/admin", "page");
-      revalidatePath("/case-study/employee-dash", "page");
-      revalidatePath("/case-study/govt-election", "page");
-      revalidatePath("/case-study/vammy", "page");
+      for (const cs of CASE_STUDIES) {
+        revalidatePath(cs.link, "page");
+        revalidatePath(`/${cs.id}`, "page");
+      }
     } catch {
       // Ignore cache revalidation errors if outside request context
     }

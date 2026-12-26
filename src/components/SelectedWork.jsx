@@ -5,59 +5,16 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Folder, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Pin, SectionHeading, Accent } from "./Stationery";
 import Link from "next/link";
+import { CASE_STUDIES, visibilityMap } from "@/data/caseStudies";
 
-const PROJECTS = [
-  {
-    id: "employee-dash",
-    title: "Employee Dash",
-    category: "L&D Platform",
-    subtitle: "Connecting learning, coaching, and reflection",
-    description:
-      "A desktop-first employee growth platform that unifies long-term progression, task execution, modular learning, coaching, and contextual AI reflection into a coherent workspace.",
-    tag: "Concept",
-    note: "bg-note-blue",
-    year: "2026",
-    angle: "rotate-[0.6deg]",
-    link: "/case-study/employee-dash"
-  },
-  {
-    id: "govt-election",
-    title: "Election Event Reporting",
-    category: "GIS Analytics",
-    subtitle: "Geospatial monitoring & verification at scale",
-    description:
-      "A high-scale geospatial analytics dashboard designed to validate field report authenticity, detect outside-boundary location activity, and track activity density across 4 administrative tiers.",
-    tag: "Case study",
-    note: "bg-note-yellow",
-    year: "2025",
-    angle: "-rotate-[0.8deg]",
-    link: "/case-study/govt-election"
-  },
-  {
-    id: "vammy",
-    title: "Vammy",
-    category: "Mobile & FinTech",
-    subtitle: "A finance tracking app that actually cares",
-    description:
-      "Modern, intuitive finance tracking mobile app built around Vammy, a vampire mascot gauge that gives real-time visual feedback on monthly spending & budgets.",
-    tag: "Case study",
-    note: "bg-note-pink",
-    year: "2025",
-    angle: "rotate-[0.4deg]",
-    link: "/case-study/vammy"
-  }
-];
+const PROJECTS = CASE_STUDIES;
 
 export default function SelectedWork({
   initialVisibility = null,
   isAdmin: initialIsAdmin = false
 }) {
   const [visibility, setVisibility] = useState(
-    initialVisibility || {
-      "employee-dash": true,
-      "govt-election": true,
-      "vammy": true
-    }
+    initialVisibility || visibilityMap(true)
   );
   const [isAdmin, setIsAdmin] = useState(initialIsAdmin);
   const [updatingSlug, setUpdatingSlug] = useState(null);
@@ -180,7 +137,7 @@ export default function SelectedWork({
         )}
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2">
           {displayedProjects.map((project, index) => {
             const isHidden = visibility[project.id] === false;
             const isBusy = updatingSlug === project.id;
